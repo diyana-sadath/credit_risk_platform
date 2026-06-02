@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./notebooks/charts:/app/notebooks/charts
+    env_file:
+      - .env
+    restart: unless-stopped
